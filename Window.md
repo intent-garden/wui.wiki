@@ -24,6 +24,6 @@ protected:
 };
 ```
 
-###### Init method
+#### Init method
 
 The purpose of the methods corresponds to their names and is quite obvious; the Redraw method is used by the controls contained in the window to initiate their own redraw. It can also be called by the user.
