@@ -1,6 +1,7 @@
 Let's look at the window interface
 
-`enum class WindowType
+`
+enum class WindowType
 {
 	Frame,
 	Dialog
@@ -19,4 +20,5 @@ public:
 protected:
 	~IWindow() {}
 
-};`
+};
+`
