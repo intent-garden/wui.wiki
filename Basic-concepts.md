@@ -1,3 +1,5 @@
+WUI is an attempt to make as easy to use cross-platform library as possible for creating a modern graphical user interface in C++. The library uses modern C++ (C++11) and has a minimalistic API. The main design principle is to make it as simple as possible, but not simpler. The library does not try to build a complete abstraction over the operating system and deals only with basic UI stuff. It has nothing about network, strings, file handling, multithreading, and other useful but irrelevant UI things, which are also available in the modern C++ standard.
+
 WUI is based on two primitives - Window and Control.
 
 A window can contain controls, also window itself is a control. Control is any visual element for interaction with the user - a button, an input field, a list, etc.
