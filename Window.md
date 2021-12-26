@@ -37,4 +37,10 @@ The method accepts the following arguments:
 #### Destroy method
 The Destroy() method is called when the window is closed by the user or when the window becomes unnecessary. When this method is called, the window releases its child controls and starts its destruction in the operating system. If the window is needed again, AddControl() and Init() must be called.
 
+#### AddControl method
+The AddControl() method is called when you want to add a control to a window.
+The method accepts the following arguments:
+ - control - the element you want to add to the window. The window remembers the shared pointer to this control, and will forget it when RemoveControl() or Destroy() is called. This way you don't have to worry about storing window children anywhere else.
+ - position - position of the control in the window. Rect contains 4 parameters - left, top, right and bottom
+
 The purpose of the methods corresponds to their names and is quite obvious; the Redraw method is used by the controls contained in the window to initiate their own redraw. It can also be called by the user.
