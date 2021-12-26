@@ -9,6 +9,7 @@ public:
 
 	virtual void AddControl(std::shared_ptr<IControl> control, const Rect &position) = 0;
 	virtual void RemoveControl(std::shared_ptr<IControl> control) = 0;
+
 	virtual void Redraw(const Rect &position) = 0;
 
 protected:
@@ -16,3 +17,5 @@ protected:
 
 };
 ```
+
+The purpose of the methods corresponds to their names and is quite obvious; the Redraw method is used by the controls contained in the window to initiate their own redraw. It can also be called by the user.
