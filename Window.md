@@ -34,6 +34,7 @@ The method accepts the following arguments:
  - closeCallback - Callback called when the window is closed or the Destroy() method is called.
  - theme - Personal window theme. If you leave nullptr the current application theme will be applied.
 
-
+#### Destroy method
+The Destroy() method is called when the window is closed by the user or when the window becomes unnecessary. When this method is called, the window releases its child controls and starts its destruction in the operating system. If the window is needed again, AddControl() and Init() must be called.
 
 The purpose of the methods corresponds to their names and is quite obvious; the Redraw method is used by the controls contained in the window to initiate their own redraw. It can also be called by the user.
