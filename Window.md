@@ -44,4 +44,4 @@ The method accepts the following arguments:
  - position - position of the control in the window. Rect contains 4 parameters - left, top, right and bottom
 
 #### Redraw method
-The Redraw method is used by the controls contained in the window to initiate their own redraw. It can also be invoked by the user to force a rectangular part of the window to update the position defined by the parameter.
+The Redraw() method is used by the controls contained in the window to initiate their own redraw. It can also be invoked by the user to force a rectangular part of the window to update the position defined by the parameter.
