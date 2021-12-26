@@ -43,4 +43,5 @@ The method accepts the following arguments:
  - control - the element you want to add to the window. The window remembers the shared pointer to this control, and will forget it when RemoveControl() or Destroy() is called. This way you don't have to worry about storing window children anywhere else.
  - position - position of the control in the window. Rect contains 4 parameters - left, top, right and bottom
 
-The purpose of the methods corresponds to their names and is quite obvious; the Redraw method is used by the controls contained in the window to initiate their own redraw. It can also be called by the user.
+#### Redraw method
+The Redraw method is used by the controls contained in the window to initiate their own redraw. It can also be invoked by the user to force a rectangular part of the window to update the position defined by the parameter.
