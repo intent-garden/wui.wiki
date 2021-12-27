@@ -43,4 +43,4 @@ The Draw() method implements the drawing of each specific Control. This method i
 The ReceiveEvent() method, like the Draw() method, is called by the containing control window. Through this method the window transmits events received from user, system or internal.
 
 #### SetPosition method
-The SetPosition() method sets the position and size of the control on the parent window, or, if the control is an empty window, the position of the window on the screen.
+The SetPosition() method sets the position and size of the control on the parent window, or, if the control is an free window, the position of the window on the screen.
