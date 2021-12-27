@@ -38,3 +38,6 @@ protected:
 
 #### Draw method
 The Draw() method implements the drawing of each specific Control. This method is called by the window containing the control. The containing window passes its graphical context for drawing as a parameter.
+
+#### ReceiveEvent method
+The ReceiveEvent() method, like the Draw() method, is called by the containing control window. Through this method the window transmits events received from user, system or internal.
