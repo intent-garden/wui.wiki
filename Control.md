@@ -1,3 +1,4 @@
+IControl - describes the minimum program interface for any control. This interface is implemented to some extent by any control or window (since a window is also a control).
 Let's look at the control interface
 
 ```c++
@@ -36,3 +37,4 @@ protected:
 ```
 
 #### Draw method
+The Draw() method implements the drawing of each specific Control. This method is called by the window containing the control. The containing window passes its graphical context for drawing as a parameter.
