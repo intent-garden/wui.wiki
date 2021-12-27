@@ -44,3 +44,12 @@ The ReceiveEvent() method, like the Draw() method, is called by the containing c
 
 #### SetPosition method
 The SetPosition() method sets the position and size of the control on the parent window, or, if the control is an free window, the position of the window on the screen.
+
+#### GetPosition method
+The method returns the current position and size of Control.
+
+#### SetParent method
+The method is required to save shared_ptr to the containing control window. This method should not be called directly by the user, because it is called via AddControl() of the window containing control.
+
+#### ClearParent method
+The ClearParent() method is called when the Control is removed from the window. This method should not be called directly by the user, because it is called via RemoveControl() of the window containing control.
