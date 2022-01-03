@@ -1,47 +1,57 @@
 Let's look at the window interface
 
 ```c++
-enum class WindowType
+enum class window_style : uint32_t
 {
-	Frame,
-	Dialog
+    resizable = (1 << 0),
+    moving = (1 << 1),
+
+    close_button = (1 << 2),
+    expand_button = (1 << 3),
+    minimize_button = (1 << 4),
+    pin_button = (1 << 5),
+    title_showed = (1 << 6),
+
+    frame = title_showed | close_button | expand_button | minimize_button | resizable | moving,
+    dialog = title_showed | close_button | moving,
+    pinned = pin_button | close_button | resizable | moving
 };
 
-class IWindow
+class i_window
 {
 public:
-	virtual bool Init(WindowType type, const Rect &position, const std::wstring &caption, std::function<void(void)> closeCallback, std::shared_ptr<ITheme> theme = nullptr) = 0;
-	virtual void Destroy() = 0;
+    virtual bool init(const std::wstring &caption, const rect &position, window_style style, std::function<void(void)> close_callback, std::shared_ptr<i_theme> theme_ = nullptr) = 0;
+    virtual void destroy() = 0;
 
-	virtual void AddControl(std::shared_ptr<IControl> control, const Rect &position) = 0;
-	virtual void RemoveControl(std::shared_ptr<IControl> control) = 0;
+    virtual void add_control(std::shared_ptr<i_control> control, const rect &position) = 0;
+    virtual void remove_control(std::shared_ptr<i_control> control) = 0;
 
-	virtual void Redraw(const Rect &position, bool clear = false) = 0;
+    virtual void redraw(const rect &position, bool clear = false) = 0;
 
 protected:
-	~IWindow() {}
+    ~i_window() {}
 
 };
 ```
 
-#### Init method
-The Init() method is called only to create a stand-alone window (you cannot call this method when creating a window that is a control in another window).
-It is better to call this method after adding all the controls with AddControl().
+#### init method
+The init() method is called only to create a stand-alone window (you cannot call this method when creating a window that is a control in another window).
+It is better to call this method after adding all the controls with add_control().
 The method accepts the following arguments:
- - type - A window type defined by the WindowType enumeration. Frame is a resizable window, Dialog is a fixed-size window for creating dialogs.
- - position - The position of the window on the screen.
  - caption - Window title.
- - closeCallback - Callback called when the window is closed or the Destroy() method is called.
+ - position - The position of the window on the screen.
+ - style - window style defined by a combination of window_style enumeration values.
+ - close_callback - Callback called when the window is closed or the destroy() method is called.
  - theme - Personal window theme. If you leave nullptr the current application theme will be applied.
 
-#### Destroy method
+#### destroy method
 The Destroy() method is called when the window is closed by the user or when the window becomes unnecessary. When this method is called, the window releases its child controls and starts its destruction in the operating system. If the window is needed again, AddControl() and Init() must be called.
 
-#### AddControl method
+#### add_control method
 The AddControl() method is called when you want to add a control to a window.
 The method accepts the following arguments:
- - control - the element you want to add to the window. The window remembers the shared pointer to this control, and will forget it when RemoveControl() or Destroy() is called. This way you don't have to worry about storing window children anywhere else.
- - position - position of the control in the window. Rect contains 4 parameters - left, top, right and bottom
+ - control - the element you want to add to the window. The window remembers the shared pointer to this control, and will forget it when remove_control() or destroy() is called. This way you don't have to worry about storing window children anywhere else.
+ - position - position of the control in the window. rect contains 4 parameters - left, top, right and bottom
 
-#### Redraw method
-The Redraw() method is used by the controls contained in the window to initiate their own redraw. It can also be invoked by the user to force a rectangular part of the window to update the position defined by the position parameter. The parameter clear defines whether it is necessary to clear when redrawing.
+#### redraw method
+The redraw() method is used by the controls contained in the window to initiate their own redraw. It can also be invoked by the user to force a rectangular part of the window to update the position defined by the position parameter. The parameter clear defines whether it is necessary to clear when redrawing.
